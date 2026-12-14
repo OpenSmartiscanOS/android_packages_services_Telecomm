@@ -110,6 +110,12 @@ public class RingtoneFactory {
                 }
             }
 
+            // Smartiscan: second SIM default ringtone (A11 DEFAULT_RINGTONE_URI_2, HOOKS.md)
+            if (isUserUnlocked) {
+                Uri sim2 = org.smartiscan.telecom.SmartiscanRingtone.sim2Ringtone(contextToUse,
+                        incomingCall.getTargetPhoneAccount());
+                if (sim2 != null) defaultRingtoneUri = sim2;
+            }
             ringtoneUri = defaultRingtoneUri;
             if (ringtoneUri == null) {
                 return null;
